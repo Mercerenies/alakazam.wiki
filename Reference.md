@@ -1,0 +1,292 @@
+
+# Function Reference
+
+## Alakazam Methods
+
+The `Alakazam` class, usually referred to in its abbreviated form
+`ZZ`, provides method versions of built-in Python functional
+procedures, as well as providing method versions of the `itertools`
+functions.
+
+### Construction
+
+    Alakazam(iterable)
+
+Constructs an `Alakazam` object which wraps the iterable. As with most
+Python iteration tools, if the iterable argument was in fact an
+iterator, the iterator should not be modified or advanced of its own
+accord once it is owned by an `Alakazam` instance.
+
+### Magic Methods
+
+    iter(zz)
+    reversed(zz)
+    len(zz)
+
+Attempting to perform any of these operations on an `Alakazam`
+instance will simply delegate to the underlying iterable.
+
+    str(zz)
+    repr(zz)
+
+Alakazam provides simple string representations, based on the
+representation of the underlying type.
+
+### Transformers
+
+*Note: All of these transformers return a new `Alakazam` object.*
+
+    zz.map(func)
+
+Maps a 1-ary function over each element of the iterable.
+
+    zz.filter(func)
+
+Returns a new iterable which contains only the elements of the
+original for which the 1-ary predicate returned true.
+
+    zz.islice([start,] stop [, step])
+
+Returns a sliced iterable, containing every Nth (where N is the `step`
+argument) element from `start` to `stop` (inclusive and exclusive,
+respectively). The `start`, `stop`, and `step` values should all be
+nonnegative integers, with the exception that `stop` can be
+`None`. The default values for `start` and `step` are `0` and `1`,
+respectively. If `stop` is `None`, the slice continues until the end
+of the iterable.
+
+    zz.take(n)
+
+Returns an Alakazam iterable taking the first `n` elements. If `n` is
+greater than the length of the iterable, `take` returns a new iterable
+over the same elements.
+
+    zz.drop(n)
+
+Returns an Alakazam iterable containing all but the first `n`
+elements. If `n` is greater than the length of the iterable, an empty
+Alakazam iterable is returned.
+
+    zz.accumulate(func = None)
+
+Returns an Alakazam iterable accumulating the values of the original
+iterable. The function, if non-`None`, should be a 2-ary function. If
+the function is `None`, it defaults to `operator.__add__`. The first
+element of the returned iterable is the first element of the original
+iterable. Every subsequent element is the result of calling `func`
+with the previous accumulated element and the current element of the
+original iterable, so `ZZ([a, b, c, d]).accumulate()` yields an iterable
+whose underlying list is `[a, a + b, a + b + c, a + b + c + d]`.
+
+    zz.chain(*args)
+
+Chains together multiple iterables into one Alakazam iterable. The
+calling object will be the first iterable to be included in the chain,
+followed by each of the arguments in order.
+
+    zz.chain_lazy(iterable)
+
+Chains together an iterable of iterables. This behaves identically to
+`zz.chain` except that it takes a single argument which is
+iterable. This method is useful if you wish to chain together an
+infinite sequence of iterables.
+
+    zz.compress(sel)
+
+Keeps only the elements of the Alakazam iterable for which the
+corresponding element of the `sel` iterable is truthy. So `ZZ([a, b,
+c, d]).compress([0, 1, 1, 0])` would return an iterable containing the
+elements `[a, d]`. The `compress` method stops when either the Alakazam
+iterable or the selector iterable is exhausted.
+
+    zz.dropwhile(pred)
+
+Drops elements from the beginning of the iterable as long as the 1-ary
+predicate returns true.
+
+    zz.filterfalse(pred)
+
+Returns a new iterable which contains only the elements of the
+original for which the 1-ary predicate returned false.
+
+    zz.groupby(key = None)
+
+Groups consecutive elements of the iterable together, breaking into a
+new group whenever the 1-ary `key` function returns a different
+value. If `key` is `None`, it defaults to the identity function.
+
+    zz.starmap(func)
+
+Maps a 1-ary function over each element of the iterable, applying the
+function to each element using argument unpacking. That is,
+`zz.starmap(f)` behaves equivalently to `zz.map(lambda x: f(*x))`.
+
+    zz.takewhile(pred)
+
+Takes the longest prefix for which every element in the prefix
+satisfies the 1-ary predicate `pred`.
+
+    zz.enumerate(start = 0)
+
+Pairs each element of the iterable with its index value, starting at `start`.
+
+    zz.group(n)
+
+Groups every `n` elements of the iterable into a new sublist,
+returning an iterable of sublists. So `ZZ([1, 2, 3, 4, 5]).group(2)`
+returns an iterable whose list representation is `[[1, 2], [3, 4], [5]]`.
+
+    zz.zip(*args)
+
+Zips the calling iterable together with all of the argument iterables,
+returning an iterable of tuples. Stops when any of the iterables is
+exhausted.
+
+    zz.zip_longest(fillvalue = None, *args)
+
+Zips the calling iterable together with all of the argument iterables,
+returning an iterable of tuples. Stops when all of the iterables are
+exhausted. When the shorter iterables are exhausted, their positions
+in the tuple will be padded with `fillvalue`.
+
+    zz.cross_product(repeat = 1, *args)
+    zz.permutations(r = None)
+    zz.combinations(r)
+    zz.combinations_with_replacement(r)
+
+These four methods behave identically to the `itertools` functions
+with the same names, except that these return `Alakazam` objects. Note
+that `cross_product` behaves like `itertools.product`, as Alakazam's
+`product` method does something different.
+
+    zz.cycle()
+
+Returns an iterable containing all of the elements of the iterable,
+repeated infinitely. If the calling iterable is empty then the
+resulting iterable will also be empty.
+
+    zz.reversed()
+
+Produces a new Alakazam iterable containing the reversed version of
+the current iterable. This method's behavior is only defined if
+calling `reversed` on the caller's iterable is well-defined.
+
+### Generators
+
+*Note: All of the generators are static methods defined on the `Alakazam` class.*
+
+    ZZ.count(start, step = 1)
+
+Returns an infinite stream of integers, starting at `start` and
+counting with `step`.
+
+    ZZ.repeat(elem, n = None)
+
+Returns an iterable containing the element `elem`, repeated `n`
+times. If `n` is `None`, the element is repeated forever.
+
+    ZZ.of(value)
+
+This static method is equivalent to simply calling the `Alakazam`
+constructor directly, but `ZZ.of` often looks better in a chain of
+stream operations than an explicit constructor call.
+
+    ZZ.range([start,] stop [, step])
+
+Returns an Alakazam iterable containing a Python `range` object.
+
+    ZZ.empty()
+
+Returns an empty Alakazam iterable.
+
+### Reducers
+
+*Note: Reducers do NOT return `Alakazam` instances; they return scalar
+values computed based on elements of the iterable.*
+
+    zz.reduce(func, init = None)
+
+This method behaves like the `functools.reduce` function. Note that,
+unlike with `functools.reduce`, there is no distinction between an
+`init` value of `None` and one that is not supplied. In either case,
+the `init` value will be considered to be empty and will not be used.
+
+    zz.foldl(func, init = None)
+
+This method is identical to `reduce`. This version of the method
+should be used in cases where the operation is non-associative, to
+make the folding order explicit.
+
+    zz.foldr(func, init = None)
+
+This method behaves like `foldl` except that it associates to the
+right. The `init` value, if not `None`, is placed at the *end* of the
+iterable and folded in with it. With `foldr`, the accumulator is
+always the *second* argument passed to the function, not the first.
+
+    zz.foldr_lazy(func, init = None)
+
+One of the primary advantages to `foldr` in a functional language is
+that it can lazily terminate for infinite sequences if it determines
+that it does not need any further elements. This version of `foldr`
+implements a lazy form of the fold, allowing early termination. The
+function `func` should take two arguments. The first argument will be
+the current iterable element, as before. However, the second argument
+will be a 0-ary callable object. Calling this object will compute the
+accumulator for the remaining elements.Thus, to terminate early,
+simply do not call this object.
+
+    zz.sum(init = 0)
+
+Sums the elements of the iterable together with `__add__`.
+
+    zz.product(init = 1)
+
+Multiplies the elements of the iterable together with `__mul__`.
+
+    zz.find(func, default = None)
+
+Applies the 1-ary function `func` to each element, returning the first
+element for which the function returns true. If no such element is
+found, returns `default`.
+
+    zz.all(func = None)
+
+Returns whether the 1-ary function returns true for every element in
+the iterable. If the iterable is infinite, this method will only
+return if it finds a case where `func` returns false. If `func` is
+`None`, it defaults to the identity function.
+
+    zz.any(func = None, default = False)
+
+Invokes the 1-ary function (which defaults to the identity function)
+for each element of the iterable. If an element produces a truthy
+value from the function, then *that truthy value* is
+returned. Otherwise, the default value is returned. Note that this
+differs from the built-in Python `any` function, which only returns
+the constants `True` and `False`. This method implements the behavior
+of the Common Lisp `some` function.
+
+### Conversions
+
+    zz.list()
+    zz.tuple()
+    zz.set()
+    zz.dict(**kwargs)
+
+Each of these methods calls the Python function with the same name,
+passing itself as an argument. In the `dict` case, additional keyword
+arguments that are supplied will overwrite those in the
+iterable. These methods come in handy at the end of Alakazam method
+call chains, if the desired result is of a specific type. For
+instance, `ZZ.of(some_list).map(f).enumerate().filter(g).list()` flows
+better than wrapping the chain of method calls in a `list()` call
+explicitly.
+
+### Miscellaneous
+
+    zz.tee(n = 2)
+
+This method delegates to the `itertools.tee` function to generate
+multiple iterables tied to the same data. It returns a tuple of
+`Alakazam` iterables, all pointing to the same underlying data.
