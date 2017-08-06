@@ -17,6 +17,11 @@ Python iteration tools, if the iterable argument was in fact an
 iterator, the iterator should not be modified or advanced of its own
 accord once it is owned by an `Alakazam` instance.
 
+    AlakazamError(msg)
+
+Constructs an `AlakazamError`, which is used for reporting Alakazam
+errors. You should not need to call this directly.
+
 ### Magic Methods
 
     iter(zz)
@@ -142,14 +147,14 @@ Zips the calling iterable together with all of the argument iterables,
 returning an iterable of tuples. Stops when any of the iterables is
 exhausted.
 
-    zz.zip_longest(fillvalue = None, *args)
+    zz.zip_longest(*args, fillvalue = None)
 
 Zips the calling iterable together with all of the argument iterables,
 returning an iterable of tuples. Stops when all of the iterables are
 exhausted. When the shorter iterables are exhausted, their positions
 in the tuple will be padded with `fillvalue`.
 
-    zz.cross_product(repeat = 1, *args)
+    zz.cross_product(*args, repeat = 1)
     zz.permutations(r = None)
     zz.combinations(r)
     zz.combinations_with_replacement(r)
@@ -173,29 +178,39 @@ calling `reversed` on the caller's iterable is well-defined.
 
 ### Generators
 
-*Note: All of the generators are static methods defined on the `Alakazam` class.*
+*Note: All of the generators are global functions. For compatibility
+with earlier Alakazam versions, these generators are also provided as
+static methods on the `Alakazam` class, but it is recommended that you
+use the global function versions.*
 
-    ZZ.count(start, step = 1)
+    count(start, step = 1)
 
 Returns an infinite stream of integers, starting at `start` and
 counting with `step`.
 
-    ZZ.repeat(elem, n = None)
+    repeat(elem, n = None)
 
 Returns an iterable containing the element `elem`, repeated `n`
 times. If `n` is `None`, the element is repeated forever.
 
-    ZZ.of(value)
+    of(value)
 
-This static method is equivalent to simply calling the `Alakazam`
-constructor directly, but `ZZ.of` often looks better in a chain of
+This function is equivalent to simply calling the `Alakazam`
+constructor directly, but `zz.of` often looks better in a chain of
 stream operations than an explicit constructor call.
 
-    ZZ.range([start,] stop [, step])
+    of_dict(value)
+
+This function generates an `Alakazam` instance which iterates over a
+dictionary. However, whereas `zz.of` will iterate over the keys of a
+dictionary, `zz.of_dict` iterates over key-value pairs in the form of
+2-tuples.
+
+    range([start,] stop [, step])
 
 Returns an Alakazam iterable containing a Python `range` object.
 
-    ZZ.empty()
+    empty()
 
 Returns an empty Alakazam iterable.
 
@@ -279,7 +294,7 @@ passing itself as an argument. In the `dict` case, additional keyword
 arguments that are supplied will overwrite those in the
 iterable. These methods come in handy at the end of Alakazam method
 call chains, if the desired result is of a specific type. For
-instance, `ZZ.of(some_list).map(f).enumerate().filter(g).list()` flows
+instance, `zz.of(some_list).map(f).enumerate().filter(g).list()` flows
 better than wrapping the chain of method calls in a `list()` call
 explicitly.
 
@@ -290,3 +305,35 @@ explicitly.
 This method delegates to the `itertools.tee` function to generate
 multiple iterables tied to the same data. It returns a tuple of
 `Alakazam` iterables, all pointing to the same underlying data.
+
+    compose(*fs)
+
+Returns a function which is the composition of the functions
+provided. The rightmost function will be called with all of the
+arguments intact. All other functions will be called with a single
+argument: the return value of the previously called function.
+
+    raise_(exception = None)
+
+This function behaves like the Python `raise` statement except that it
+is an expression and not a statement. If `exception` is `None` then
+`raise_` re-raises the current exception.
+
+    setindex(object, index, value)
+    getindex(object, index)
+    delindex(object, index)
+
+These three functions behave like `setattr`, `getattr`, and `delattr`,
+respectively, except that they operate on subscripting
+(`object[index]`), rather than field access (`object.attr`).
+
+    var(x)
+    set(k, v)
+    delete(k)
+    bind(f)
+    arg(n)
+    kwarg(k)
+
+These functions all manipulate the anonymous function syntax. See
+the [Anonymous Function Guide](Anonymous) for details on their
+behavior.
