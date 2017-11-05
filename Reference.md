@@ -154,6 +154,11 @@ returning an iterable of tuples. Stops when all of the iterables are
 exhausted. When the shorter iterables are exhausted, their positions
 in the tuple will be padded with `fillvalue`.
 
+    zz.flatten()
+
+Flattens one layer of the iterable, which should itself contain
+iterable values.
+
     zz.cross_product(*args, repeat = 1)
     zz.permutations(r = None)
     zz.combinations(r)
@@ -214,6 +219,13 @@ Returns an Alakazam iterable containing a Python `range` object.
 
 Returns an empty Alakazam iterable.
 
+    iterate(func, value)
+
+Returns an infinite iterable consisting of successive applications of
+the provided function to the given value. That is, the first value in
+the resulting iterable is `value`, followed by `func(value)`, then
+`func(func(value))`, and so on.
+
 ### Reducers
 
 *Note: Reducers do NOT return `Alakazam` instances; they return scalar
@@ -259,6 +271,26 @@ Sums the elements of the iterable together with `__add__`.
 
 Multiplies the elements of the iterable together with `__mul__`.
 
+    zz.max(key = None, default = None)
+
+Returns the largest value in the iterable. If there are multiple
+values which compare equivalent, the first such value is returned. If
+the iterable is empty, the default value is returned if one is
+provided, or an exception is raised if one is not. If a key is
+provided, it will be applied to the operands of all comparisons. The
+returned value will be an element of the original iterable, not the
+output of the key function.
+
+    zz.min(key = None, default = None)
+
+Returns the smallest value in the iterable. If there are multiple
+values which compare equivalent, the first such value is returned. If
+the iterable is empty, the default value is returned if one is
+provided, or an exception is raised if one is not. If a key is
+provided, it will be applied to the operands of all comparisons. The
+returned value will be an element of the original iterable, not the
+output of the key function.
+
     zz.find(func, default = None)
 
 Applies the 1-ary function `func` to each element, returning the first
@@ -281,6 +313,16 @@ returned. Otherwise, the default value is returned. Note that this
 differs from the built-in Python `any` function, which only returns
 the constants `True` and `False`. This method implements the behavior
 of the Common Lisp `some` function.
+
+    zz.null()
+
+Returns whether or not the iterable is empty. Note that using this
+function is significantly better than comparing the length against
+zero, as `zz.null()` will work even on infinite lists.
+
+    zz.length()
+
+Fully expands the iterable and returns its length.
 
 ### Conversions
 
@@ -306,6 +348,10 @@ This method delegates to the `itertools.tee` function to generate
 multiple iterables tied to the same data. It returns a tuple of
 `Alakazam` iterables, all pointing to the same underlying data.
 
+    id(x)
+
+This is the identity function, which simply returns its argument.
+
     compose(*fs)
 
 Returns a function which is the composition of the functions
@@ -326,6 +372,30 @@ is an expression and not a statement. If `exception` is `None` then
 These three functions behave like `setattr`, `getattr`, and `delattr`,
 respectively, except that they operate on subscripting
 (`object[index]`), rather than field access (`object.attr`).
+
+    not_(x)
+
+This function is equivalent to the Boolean `not` operator. It returns
+the logical negation of its argument.
+
+    and_(*xs)
+
+Returns the first falsy value among the arguments, or the final
+argument is all values are truthy. If no arguments are provided,
+`True` is returned.
+
+    or_(*xs)
+
+Returns the first truthy value among the arguments, or the final
+argument if all values are falsy. If no arguments are provided,
+`False` is returned.
+
+    xor(*xs)
+
+Normalizes all of the arguments to Boolean values and then returns the
+Boolean exclusive-or of all the values. Specifically, this function
+returns True if and only if an odd number of the arguments are truthy
+and False otherwise.
 
     var(x)
     set(k, v)
