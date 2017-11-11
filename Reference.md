@@ -231,27 +231,24 @@ the resulting iterable is `value`, followed by `func(value)`, then
 *Note: Reducers do NOT return `Alakazam` instances; they return scalar
 values computed based on elements of the iterable.*
 
-    zz.reduce(func, init = None)
+    zz.reduce(func, init = <impl_defined>)
 
-This method behaves like the `functools.reduce` function. Note that,
-unlike with `functools.reduce`, there is no distinction between an
-`init` value of `None` and one that is not supplied. In either case,
-the `init` value will be considered to be empty and will not be used.
+This method behaves like the `functools.reduce` function.
 
-    zz.foldl(func, init = None)
+    zz.foldl(func, init = <impl_defined>)
 
 This method is identical to `reduce`. This version of the method
 should be used in cases where the operation is non-associative, to
 make the folding order explicit.
 
-    zz.foldr(func, init = None)
+    zz.foldr(func, init = <impl_defined>)
 
 This method behaves like `foldl` except that it associates to the
 right. The `init` value, if not `None`, is placed at the *end* of the
 iterable and folded in with it. With `foldr`, the accumulator is
 always the *second* argument passed to the function, not the first.
 
-    zz.foldr_lazy(func, init = None)
+    zz.foldr_lazy(func, init = <impl_defined>)
 
 One of the primary advantages to `foldr` in a functional language is
 that it can lazily terminate for infinite sequences if it determines
@@ -271,7 +268,7 @@ Sums the elements of the iterable together with `__add__`.
 
 Multiplies the elements of the iterable together with `__mul__`.
 
-    zz.max(key = None, default = None)
+    zz.max(key = None, default = <impl_defined>)
 
 Returns the largest value in the iterable. If there are multiple
 values which compare equivalent, the first such value is returned. If
@@ -281,7 +278,7 @@ provided, it will be applied to the operands of all comparisons. The
 returned value will be an element of the original iterable, not the
 output of the key function.
 
-    zz.min(key = None, default = None)
+    zz.min(key = None, default = <impl_defined>)
 
 Returns the smallest value in the iterable. If there are multiple
 values which compare equivalent, the first such value is returned. If
