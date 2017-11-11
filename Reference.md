@@ -244,7 +244,7 @@ make the folding order explicit.
     zz.foldr(func, init = <impl_defined>)
 
 This method behaves like `foldl` except that it associates to the
-right. The `init` value, if not `None`, is placed at the *end* of the
+right. The `init` value, if supplied, is placed at the *end* of the
 iterable and folded in with it. With `foldr`, the accumulator is
 always the *second* argument passed to the function, not the first.
 
