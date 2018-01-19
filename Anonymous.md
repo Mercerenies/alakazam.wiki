@@ -64,6 +64,20 @@ constant values or anonymous objects themselves. So, for instance,
 anonymous object, although it is not recommended that you use
 `zz.bind` for anything nearly this complex.
 
+There is an alternative, and often cleaner, syntax for
+`zz.bind`. Instead of calling the operator and calling the returned
+value, simply pass the partial application arguments to `zz.bind`. So
+the following are equivalent.
+
+    zz.bind(_1)(_2, arg = _3)
+    zz.bind(_1, _2, arg = _3)
+
+Note that this shortcut cannot be used if not arguments are being
+applied, so the following are *not* equivalent.
+
+    zz.bind(_1) # Returns a binding object
+    zz.bind(_1)() # Returns a function which calls its first argument
+
 ## Assignment and Deletion
 
 Alakazam also provides techniques for construction lambdas based on

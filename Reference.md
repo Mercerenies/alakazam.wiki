@@ -41,9 +41,12 @@ representation of the underlying type.
 
 *Note: All of these transformers return a new `Alakazam` object.*
 
-    zz.map(func)
+    zz.map(func, *iters)
 
-Maps a 1-ary function over each element of the iterable.
+Maps a function over each element of the iterable. If multiple
+iterables are passed, they will be zipped together and the function
+will be applied to elements of each of them. This behavior is
+consistent with the built-in Python `map` function.
 
     zz.filter(func)
 
@@ -181,7 +184,14 @@ Produces a new Alakazam iterable containing the reversed version of
 the current iterable. This method's behavior is only defined if
 calling `reversed` on the caller's iterable is well-defined.
 
-### Generators
+    zz.withobject(obj)
+
+Returns a new Alakazam iterable in which every element of the current
+iterable has been paired with the given element. That is, `zz.of([1,
+2, 3]).withobject(-1)` produces an iterable whose elements are `(0,
+1)`, `(0, 2)`, and `(0, 3)`.
+
+### Producers
 
 *Note: All of the generators are global functions. For compatibility
 with earlier Alakazam versions, these generators are also provided as
@@ -226,6 +236,11 @@ the provided function to the given value. That is, the first value in
 the resulting iterable is `value`, followed by `func(value)`, then
 `func(func(value))`, and so on.
 
+    zipup(*args)
+
+Zips all of the iterables together and returns an Alakazam iterable
+containing the zipped result, as though through `zip`.
+
 ### Reducers
 
 *Note: Reducers do NOT return `Alakazam` instances; they return scalar
@@ -259,6 +274,16 @@ the current iterable element, as before. However, the second argument
 will be a 0-ary callable object. Calling this object will compute the
 accumulator for the remaining elements.Thus, to terminate early,
 simply do not call this object.
+
+    zz.absorb(func, init)
+
+For each element of the current iterable, calls the function with two
+arguments; the first is `init` and the second is the element of the
+iterable. The return value of the function is ignored. At the end of
+iteration, `init` is returned. As such, `absorb` is only useful if
+`func` carries side effects. For example: `foo.absorb(zz.set(_1[_2], 0), {})`
+will make a hash which has keys for each element of `foo` defaulted to
+zero.
 
     zz.sum(init = 0)
 
@@ -321,6 +346,12 @@ zero, as `zz.null()` will work even on infinite lists.
 
 Fully expands the iterable and returns its length.
 
+    zz.consume()
+
+Fully expands the iterable and returns `None`. This is useful if some
+of the operations being performed carry side effects and the actual
+elements are irrelevant at the end.
+
 ### Conversions
 
     zz.list()
@@ -336,6 +367,29 @@ call chains, if the desired result is of a specific type. For
 instance, `zz.of(some_list).map(f).enumerate().filter(g).list()` flows
 better than wrapping the chain of method calls in a `list()` call
 explicitly.
+
+### Tracing Functions
+
+*(Note: These functions print something out and then return a chosen
+value. They are intended for debugging use, when performing a long
+chain of Alakazam commands. Simply insert a trace call somewhere in a
+`map` of `foldl` lambda to see intermediate values as the chain is
+being executed.)*
+
+    zz.trace(arg, res, **kwargs)
+
+Prints `arg` and then returns `res`. Any keyword arguments are passed
+on to `print`.
+
+    zz.traceid(res, **kwargs)
+
+Prints and then returns `res`. Any keyword arguments are passed on to
+`print`.
+
+    zz.tracestack(res, **kwargs)
+
+Prints a stack trace and then returns `res`. Any keyword arguments are
+passed on to `traceback.print_stack`.
 
 ### Miscellaneous
 
