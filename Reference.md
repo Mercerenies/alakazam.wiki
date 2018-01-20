@@ -121,7 +121,9 @@ original for which the 1-ary predicate returned false.
 
 Groups consecutive elements of the iterable together, breaking into a
 new group whenever the 1-ary `key` function returns a different
-value. If `key` is `None`, it defaults to the identity function.
+value. If `key` is `None`, it defaults to the identity function. The
+individual returned groups are ordinary Python lists, not Alakazam
+objects.
 
     zz.starmap(func)
 
@@ -142,7 +144,9 @@ Pairs each element of the iterable with its index value, starting at `start`.
 
 Groups every `n` elements of the iterable into a new sublist,
 returning an iterable of sublists. So `ZZ([1, 2, 3, 4, 5]).group(2)`
-returns an iterable whose list representation is `[[1, 2], [3, 4], [5]]`.
+returns an iterable whose list representation is `[[1, 2], [3, 4],
+[5]]`. The individual returned groups are ordinary Python lists, not
+Alakazam objects.
 
     zz.zip(*args)
 
