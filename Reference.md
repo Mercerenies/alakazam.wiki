@@ -75,7 +75,7 @@ Returns an Alakazam iterable containing all but the first `n`
 elements. If `n` is greater than the length of the iterable, an empty
 Alakazam iterable is returned.
 
-    zz.accumulate(func = None)
+    zz.accumulate(func = None, init = <impl_defined>)
 
 Returns an Alakazam iterable accumulating the values of the original
 iterable. The function, if non-`None`, should be a 2-ary function. If
@@ -83,8 +83,10 @@ the function is `None`, it defaults to `operator.__add__`. The first
 element of the returned iterable is the first element of the original
 iterable. Every subsequent element is the result of calling `func`
 with the previous accumulated element and the current element of the
-original iterable, so `ZZ([a, b, c, d]).accumulate()` yields an iterable
-whose underlying list is `[a, a + b, a + b + c, a + b + c + d]`.
+original iterable, so `ZZ([a, b, c, d]).accumulate()` yields an
+iterable whose underlying list is `[a, a + b, a + b + c, a + b + c +
+d]`. If an `init` argument is provided, it will be prepended to the
+list before iteration.
 
     zz.chain(*args)
 
@@ -194,6 +196,17 @@ Returns a new Alakazam iterable in which every element of the current
 iterable has been paired with the given element. That is, `zz.of([1,
 2, 3]).withobject(-1)` produces an iterable whose elements are `(0,
 1)`, `(0, 2)`, and `(0, 3)`.
+
+    zz.interlace(*args)
+
+Returns a new Alakazam iterable which contains the first element of
+each of the iterables, followed by the second of each, then the third,
+and so on. The resulting iterable terminates when any of the inner
+iterables terminates, which may result in a "partial" collection of
+elements at the end, if one of the later iterables terminates before
+the first.
+
+    zz.intersperse
 
 ### Producers
 
@@ -356,6 +369,11 @@ Fully expands the iterable and returns `None`. This is useful if some
 of the operations being performed carry side effects and the actual
 elements are irrelevant at the end.
 
+    zz.string()
+
+Constructs a string from the iterable, which must contain only string
+elements.
+
 ### Conversions
 
     zz.list()
@@ -364,13 +382,14 @@ elements are irrelevant at the end.
     zz.dict(**kwargs)
 
 Each of these methods calls the Python function with the same name,
-passing itself as an argument. In the `dict` case, additional keyword
-arguments that are supplied will overwrite those in the
-iterable. These methods come in handy at the end of Alakazam method
-call chains, if the desired result is of a specific type. For
-instance, `zz.of(some_list).map(f).enumerate().filter(g).list()` flows
-better than wrapping the chain of method calls in a `list()` call
-explicitly.
+passing itself as an argument. These methods come in handy at the end
+of Alakazam method call chains, if the desired result is of a specific
+type. For instance,
+`zz.of(some_list).map(f).enumerate().filter(g).list()` flows better
+than wrapping the chain of method calls in a `list()` call explicitly.
+
+In the `dict` case, additional keyword arguments that are supplied
+will overwrite those in the iterable.
 
 ### Tracing Functions
 

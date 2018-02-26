@@ -112,6 +112,11 @@ must wrap it in a `zz.var` call.
     # n is passed as an argument. Note the zz.var call to mark the constant value.
     zz.delete(zz.var(foo)[_1])
 
+Note that `zz.assign` is a synonym for `zz.set`. The former should not
+be necessary unless you for some reason are importing Alakazam
+unqualified and would like to use it in conjunction with the built-in
+type `set`.
+
 ## Exceptions and Notes
 
 * The `_1.property_name` syntax only works if `property_name` is *not*
