@@ -396,7 +396,7 @@ will overwrite those in the iterable.
 *(Note: These functions print something out and then return a chosen
 value. They are intended for debugging use, when performing a long
 chain of Alakazam commands. Simply insert a trace call somewhere in a
-`map` of `foldl` lambda to see intermediate values as the chain is
+`map` or `foldl` lambda to see intermediate values as the chain is
 being executed.)*
 
     zz.trace(arg, res, **kwargs)
