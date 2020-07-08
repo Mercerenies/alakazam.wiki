@@ -8,6 +8,15 @@ The `Alakazam` class, usually referred to in its abbreviated form
 procedures, as well as providing method versions of the `itertools`
 functions.
 
+ * [Construction](#construction)
+ * [Magic Methods](#magic-methods)
+ * [Transformers](#transformers)
+ * [Producers](#producers)
+ * [Reducers](#reducers)
+ * [Conversions](#conversions)
+ * [Tracing Functions](#tracing-functions)
+ * [Miscellaneous](#miscellaneous)
+
 ### Construction
 
     Alakazam(iterable)
