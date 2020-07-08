@@ -215,7 +215,11 @@ iterables terminates, which may result in a "partial" collection of
 elements at the end, if one of the later iterables terminates before
 the first.
 
-    zz.intersperse
+    zz.intersperse(obj)
+
+Returns an Alakazam iterable which produces the same elements as the
+current one, but between every pair of elements `obj` is inserted. So
+`zz.of([1, 2, 3]).intersperse(0)` will produce `[1, 0, 2, 0, 3]`.
 
 ### Producers
 
