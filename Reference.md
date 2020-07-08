@@ -422,6 +422,13 @@ iterable. In particular, if the iterable is infinite, then `zz.each`
 will never return and can only be exited in this case by means of an
 exception.
 
+    zz.first(default = <impl_defined>)
+
+Returns the first element of the iterable, or the provided default
+value if the iterable is empty. If the iterable is empty and no
+default value is provided, then this function raises an
+`AlakazamError`.
+
 ### Conversions
 
     zz.list()
