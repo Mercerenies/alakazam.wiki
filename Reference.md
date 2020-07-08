@@ -221,6 +221,14 @@ Returns an Alakazam iterable which produces the same elements as the
 current one, but between every pair of elements `obj` is inserted. So
 `zz.of([1, 2, 3]).intersperse(0)` will produce `[1, 0, 2, 0, 3]`.
 
+    zz.indices(func = None)
+
+Returns a new Alakazam iterable consisting of the indices of the
+original iterable which contain values for which `func` returns
+truthy. If no function is provided, the identity function is assumed,
+and the resulting iterable will be all of the indices pointing to
+truthy values.
+
 ### Producers
 
 *Note: All of the generators are global functions. For compatibility
@@ -433,12 +441,20 @@ value if the iterable is empty. If the iterable is empty and no
 default value is provided, then this function raises an
 `AlakazamError`.
 
+    zz.index(func = None, default = None)
+
+Returns the first index whose corresponding element in the current
+iterable returns truthy under `func`. If no such value is found,
+returns `default`. This method call is equivalent to
+`zz.indices(func=func).first(default=default)`.
+
 ### Conversions
 
     zz.list()
     zz.tuple()
     zz.set()
     zz.dict(**kwargs)
+    zz.sorted(key = None, reverse = False)
 
 Each of these methods calls the Python function with the same name,
 passing itself as an argument. These methods come in handy at the end
@@ -446,9 +462,16 @@ of Alakazam method call chains, if the desired result is of a specific
 type. For instance,
 `zz.of(some_list).map(f).enumerate().filter(g).list()` flows better
 than wrapping the chain of method calls in a `list()` call explicitly.
+If you have a custom data structure or container type that you want to
+convert an Alakazam iterable into, you may either do so explicitly
+(`MyType(zz.of(some_list).map(f).enumerate().filter(g))`) or use
+`apply`
+(`zz.of(some_list).map(f).enumerate().filter(g).apply(MyType)`).
 
 In the `dict` case, additional keyword arguments that are supplied
-will overwrite those in the iterable.
+will overwrite those in the iterable. In the `sorted` case, the
+optional keyword arguments, if provided, will be passed on to the
+`sorted` call.
 
 ### Tracing Functions
 
