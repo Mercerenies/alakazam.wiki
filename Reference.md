@@ -381,7 +381,33 @@ elements are irrelevant at the end.
     zz.string()
 
 Constructs a string from the iterable, which must contain only string
-elements.
+elements. `zz.string()` is equivalent to `zz.join(delim='')`.
+
+    zz.join(delim = ',')
+
+Constructs a string from the iterable, which must contain only string
+elements. The delimiter, which defaults to `','`, is used as a separator
+between elements.
+
+    zz.apply(f, *args, **kwargs)
+
+Applies an arbitrary function to the Alakazam iterable object itself,
+passing any additional arguments to the supplied function. That is, if
+`zz` is some Alakazam iterable object, `zz.apply(f, *args, **kwargs)`
+is equivalent to `f(zz, *args, **kwargs)`. Many of the conversions
+below can be implemented easily in terms of `apply`, and in particular
+if you wish to consume the iterable by converting to some custom
+container type, you may use `apply` to do so.
+
+    zz.each(f)
+
+Consumes the entire iterable, calling `f` on each element in order and
+discarding all of the return values. `zz.each` returns `None` at the
+end of iteration, regardless of the values returned from `f`. Note
+that this method is strict and will immediately force the underlying
+iterable. In particular, if the iterable is infinite, then `zz.each`
+will never return and can only be exited in this case by means of an
+exception.
 
 ### Conversions
 
@@ -430,6 +456,19 @@ passed on to `traceback.print_stack`.
 This method delegates to the `itertools.tee` function to generate
 multiple iterables tied to the same data. It returns a tuple of
 `Alakazam` iterables, all pointing to the same underlying data.
+
+    zz.split(n)
+
+This method splits the Alakazam iterable into two parts. Conceptually,
+it behaves as if called by `(tuple(zz.take(n)), zz.drop(n))` but only
+iterates the structure once (and thus is applicable for single-pass
+iterables such as the return value of `map` or `filter`).
+Specifically, `zz.split(n)` returns a 2-tuple, where the first element
+is a tuple containing the first `n` elements of the iterable and the
+second element is an Alakazam iterable consisting of the remaining
+elements. If `n` is greater than the length of the iterable, then the
+former element of the return tuple will contain all elements of the
+iterable and the latter will be an empty Alakazam iterable.
 
     id(x)
 
