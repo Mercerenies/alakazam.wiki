@@ -289,6 +289,14 @@ right. The `init` value, if supplied, is placed at the *end* of the
 iterable and folded in with it. With `foldr`, the accumulator is
 always the *second* argument passed to the function, not the first.
 
+If the iterable supports reversal (i.e.
+[`reversed`](https://docs.python.org/3/library/functions.html#reversed)
+doesn't raise an exception), then `foldr` will reverse the structure
+first and then iterate in order, using constant call stack space.
+However, if the iterable does not support reversal, then `foldr` will
+fall back to a non-tail recursive implementation which can easily blow
+up your call stack.
+
     zz.foldr_lazy(func, init = <impl_defined>)
 
 One of the primary advantages to `foldr` in a functional language is
@@ -300,6 +308,11 @@ the current iterable element, as before. However, the second argument
 will be a 0-ary callable object. Calling this object will compute the
 accumulator for the remaining elements.Thus, to terminate early,
 simply do not call this object.
+
+Note carefully that this function is not tail recursive and can easily
+explode your call stack if used recklessly. If the lazy behavior is
+not necessary, then consider using `foldl` (or `foldr` on a reversible
+iterable) instead.
 
     zz.absorb(func, init)
 
