@@ -138,7 +138,7 @@ objects.
 
     zz.starmap(func)
 
-Maps a 1-ary function over each element of the iterable, applying the
+Maps a function over each element of the iterable, applying the
 function to each element using argument unpacking. That is,
 `zz.starmap(f)` behaves equivalently to `zz.map(lambda x: f(*x))`.
 

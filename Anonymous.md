@@ -72,7 +72,7 @@ the following are equivalent.
     zz.bind(_1)(_2, arg = _3)
     zz.bind(_1, _2, arg = _3)
 
-Note that this shortcut cannot be used if not arguments are being
+Note that this shortcut cannot be used if no arguments are being
 applied, so the following are *not* equivalent.
 
     zz.bind(_1) # Returns a binding object
